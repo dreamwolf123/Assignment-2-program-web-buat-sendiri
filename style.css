@@ -1,0 +1,116 @@
+/* Gaya sederhana agar terlihat natural dan tidak berlebihan */
+:root {
+  --merah-tua: #8e2f25;
+  --kuning: #f4d278;
+  --ungu: #8a6be0;
+  --biru-tua: #1e2aa6;
+  --teks-terang: #ffffff;
+  --teks-gelap: #333333;
+  --bg-halus: #f7f7f7;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--teks-gelap);
+  background: var(--bg-halus);
+}
+
+.container {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Header */
+.site-header {
+  background: var(--merah-tua);
+  color: var(--teks-terang);
+  padding: 16px 0;
+}
+.site-header h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Nav */
+.site-nav {
+  background: var(--kuning);
+  padding: 10px 0;
+  border-top: 4px solid #ffffff;
+  border-bottom: 4px solid #ffffff;
+}
+.site-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  flex-wrap: wrap;
+}
+.site-nav a {
+  text-decoration: none;
+  color: #2b2b2b;
+  padding: 6px 10px;
+}
+.site-nav a:hover { text-decoration: underline; }
+
+/* Layout tiga kolom */
+.layout {
+  display: grid;
+  grid-template-columns: 180px 1fr 180px;
+  gap: 16px;
+  padding: 16px 0;
+}
+
+.sidebar .box,
+.content .box {
+  background: #fff;
+  border: 6px solid var(--merah-tua);
+  color: var(--teks-terang);
+  text-align: center;
+  padding: 24px 12px;
+}
+
+.sidebar .box { background: var(--merah-tua); }
+.content .box.main {
+  background: var(--biru-tua);
+  border-color: var(--biru-tua);
+  min-height: 300px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+/* Footer */
+.site-footer {
+  background: var(--ungu);
+  color: var(--teks-terang);
+  padding: 14px 0;
+  text-align: center;
+}
+
+/* Responsif sederhana */
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 160px 1fr 160px; }
+}
+
+@media (max-width: 680px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .sidebar.left, .sidebar.right { order: 1; }
+  .content { order: 0; }
+}
+
+
